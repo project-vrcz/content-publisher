@@ -7,5 +7,6 @@ public record VRChatApiUnityPackage
     [property: JsonPropertyName("assetUrl")] string AssetUrl,
     [property: JsonPropertyName("assetVersion")] int AssetVersion,
     [property: JsonPropertyName("platform")] string Platform,
-    [property: JsonPropertyName("unityVersion")] string UnityVersion
+    [property: JsonPropertyName("unityVersion")] string UnityVersion,
+    [property: JsonPropertyName("variant")] string Variant
 );
