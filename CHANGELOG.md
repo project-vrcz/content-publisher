@@ -23,6 +23,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 
 - In some cases, try cancel publish task may mark task as error.
+- App may try to update incorrect file variants. (e.g. `imposter` or `security` file) [`#570`](https://github.com/project-vrcz/content-publisher/pull/570)
+  - Which result in "You do not own this file‚ and cannot change it․" error.
 
 ### Changes from [2.13.0-beta.1]
 
