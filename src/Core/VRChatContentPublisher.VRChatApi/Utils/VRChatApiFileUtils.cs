@@ -86,9 +86,11 @@ public static partial class VRChatApiFileUtils
 
     public static VRChatApiUnityPackage? TryGetUnityPackageForPlatform(
         VRChatApiUnityPackage[] unityPackages,
-        string platform)
+        string platform,
+        string variant = "standard")
     {
         var platformApiUnityPackage = unityPackages
+            .Where(package => package.Variant == variant)
             .Where(package => package.Platform == platform)
             .GroupBy(package => package.UnityVersion)
             .MaxBy(group => UnityVersion.TryParse(group.Key))?
