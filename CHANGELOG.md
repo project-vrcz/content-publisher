@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Unable to create publish task for world. [`571`](https://github.com/project-vrcz/content-publisher/pull/571)
+
 ## [2.13.0] - 2026-12-10
 
 ### Changed
