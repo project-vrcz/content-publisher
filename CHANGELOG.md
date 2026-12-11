@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [2.13.1] - 2026-12-11
+
 ### Fixed
 
 - Unable to create publish task for world. [`571`](https://github.com/project-vrcz/content-publisher/pull/571)
@@ -1256,7 +1258,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   - Increase retry delay
   - Increase MaxConnectionsPerServer to 256 from 10 for AWS S3 HttpClient
 
-[unreleased]: https://github.com/project-vrcz/content-publisher/compare/v2.13.0...HEAD
+[unreleased]: https://github.com/project-vrcz/content-publisher/compare/v2.13.1...HEAD
+[2.13.1]: https://github.com/project-vrcz/content-publisher/compare/v2.13.0...v2.13.1
 [2.13.0]: https://github.com/project-vrcz/content-publisher/compare/v2.13.0-beta.2...v2.13.0
 [2.13.0-beta.2]: https://github.com/project-vrcz/content-publisher/compare/v2.13.0-beta.1...v2.13.0-beta.2
 [2.13.0-beta.1]: https://github.com/project-vrcz/content-publisher/compare/v2.12.2...v2.13.0-beta.1
