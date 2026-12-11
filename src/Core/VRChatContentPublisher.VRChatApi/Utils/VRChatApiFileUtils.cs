@@ -84,13 +84,20 @@ public static partial class VRChatApiFileUtils
         }
     }
 
-    public static VRChatApiUnityPackage? TryGetUnityPackageForPlatform(
+    public static VRChatApiUnityPackage? TryGetStandardUnityPackageForPlatform(
         VRChatApiUnityPackage[] unityPackages,
         string platform,
-        string variant = "standard")
+        VRChatContentType contentType)
     {
+        var targetVariant = contentType switch
+        {
+            VRChatContentType.World => null,
+            VRChatContentType.Avatar => "standard",
+            _ => throw new ArgumentOutOfRangeException(nameof(contentType), contentType, null)
+        };
+
         var platformApiUnityPackage = unityPackages
-            .Where(package => package.Variant == variant)
+            .Where(package => package.Variant == targetVariant)
             .Where(package => package.Platform == platform)
             .GroupBy(package => package.UnityVersion)
             .MaxBy(group => UnityVersion.TryParse(group.Key))?

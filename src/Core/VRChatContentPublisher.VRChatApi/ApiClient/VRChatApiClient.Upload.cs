@@ -6,6 +6,7 @@ using Polly.Fallback;
 using Polly.Retry;
 using VRChatContentPublisher.Core.Resilience;
 using VRChatContentPublisher.VRChatApi.Exceptions;
+using VRChatContentPublisher.VRChatApi.Models;
 using VRChatContentPublisher.VRChatApi.Models.ProgressReport;
 using VRChatContentPublisher.VRChatApi.Models.Rest.Files;
 using VRChatContentPublisher.VRChatApi.Models.Rest.UnityPackages;
@@ -19,13 +20,19 @@ public partial class VRChatApiClient
     public async ValueTask<string> GetOrCreateBundleFileIdAsync(
         VRChatApiUnityPackage[] unityPackages,
         string fileName,
-        string platform)
+        string platform,
+        VRChatContentType contentType)
     {
         using var activity = VRChatApiCoreActivitySources.VRChatApi.StartActivity()?
             .SetTag("task.get_or_create_bundle_file_id.target_platform", platform)
             .SetTag("task.get_or_create_bundle_file_id.request_file_name", fileName);
 
-        var platformApiUnityPackage = VRChatApiFileUtils.TryGetUnityPackageForPlatform(unityPackages, platform);
+        var platformApiUnityPackage = VRChatApiFileUtils.TryGetStandardUnityPackageForPlatform(
+            unityPackages,
+            platform,
+            contentType
+        );
+
         if (platformApiUnityPackage is not null)
         {
             var fileId = VRChatApiFileUtils.TryGetFileIdFromAssetUrl(platformApiUnityPackage.AssetUrl);
