@@ -17,6 +17,7 @@ using VRChatContentPublisher.Core.Utils;
 using VRChatContentPublisher.VRChatApi;
 using VRChatContentPublisher.VRChatApi.ApiClient;
 using VRChatContentPublisher.VRChatApi.Exceptions;
+using VRChatContentPublisher.VRChatApi.Models;
 using VRChatContentPublisher.VRChatApi.Models.Rest.Avatars;
 using VRChatContentPublisher.VRChatApi.Utils;
 
@@ -141,7 +142,8 @@ public sealed class AvatarContentPublisher(
 
         var fileId = await _apiClient.GetOrCreateBundleFileIdAsync(avatar.UnityPackages,
             $"Avatar - {options.Name} - Asset bundle - {options.UnityVersion}-{options.Platform}.vrca",
-            options.Platform
+            options.Platform,
+            VRChatContentType.Avatar
         );
 
         #endregion

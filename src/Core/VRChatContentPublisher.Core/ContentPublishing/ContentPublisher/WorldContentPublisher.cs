@@ -216,7 +216,8 @@ public sealed class WorldContentPublisher(
 
         var fileId = await _apiClient.GetOrCreateBundleFileIdAsync(world.UnityPackages,
             $"World - {options.WorldName} - Asset bundle - {options.UnityVersion}-{options.Platform}.vrcw",
-            options.Platform
+            options.Platform,
+            VRChatContentType.World
         );
 
         #endregion
