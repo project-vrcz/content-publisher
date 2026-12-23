@@ -128,7 +128,7 @@ public sealed class SqliteDatabaseService(ILogger<SqliteDatabaseService> logger)
         }
     }
 
-    public Task<T> ExecuteReaderAsync<T>(string commandText, Func<SqliteDataReader, T> consumer) where T : class
+    public Task<T> ExecuteReaderAsync<T>(string commandText, Func<SqliteDataReader, T> consumer)
     {
         return ExecuteReaderAsync(commandText, [], consumer);
     }
